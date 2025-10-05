@@ -65,5 +65,15 @@ public class StockApiClient {
                 quote.get("07. latest trading day").asText()
         );
     }
+
+    private StockQuote mapTo(JsonNode quote) {
+        return new StockQuote(
+                quote.get("01. symbol").asText(),
+                quote.get("05. price").asDouble(),
+                quote.get("09. change").asDouble(),
+                Double.parseDouble(quote.get("10. change percent").asText().replace("%", "")),
+                quote.get("07. latest trading day").asText()
+        );
+    }
 }
 
